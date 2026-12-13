@@ -1,0 +1,36 @@
+{
+  "name": "sillyhead",
+  "version": "0.1.0",
+  "description": "Live multiplayer Sillyhead (Shithead) card game with an open protocol",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:kevingormley/sillyhead",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server/main.ts",
+    "dev": "node --watch src/server/main.ts",
+    "dev:client": "vite --config client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p client && npm run check",
+    "check": "svelte-check --workspace client --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.18.2",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
